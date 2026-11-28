@@ -1,0 +1,13 @@
+$color-primary: #1a4b8c;
+$color-primary-light: #e8f0fe;
+$color-text: #1a1a2e;
+
+$font-sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+
+$container-max-width: 1200px;
+$header-height: 64px;
+
+:root {
+  --color-primary: #{$color-primary};
+  --color-text: #{$color-text};
+}

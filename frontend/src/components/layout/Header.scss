@@ -1,0 +1,62 @@
+@use '@/styles/variables' as *;
+
+.header {
+  min-height: $header-height;
+  background-color: $color-primary;
+  color: #fff;
+
+  &__inner {
+    max-width: $container-max-width;
+    min-height: $header-height;
+    margin: 0 auto;
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    flex-wrap: wrap;
+  }
+
+  &__logo {
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+
+    &:hover {
+      opacity: 0.9;
+    }
+  }
+
+  &__nav {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  &__link {
+    border: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 0.9375rem;
+    opacity: 0.9;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+}
+
+@media (max-width: 639px) {
+  .header__logo {
+    font-size: 1rem;
+  }
+
+  .header__nav {
+    gap: 0.85rem;
+  }
+
+  .header__link {
+    font-size: 0.875rem;
+  }
+}

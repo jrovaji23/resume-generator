@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <style>
+        body { font-family: dejavusans, sans-serif; font-size: 11pt; color: #1a1a2e; line-height: 1.35; margin: 0; padding: 0; }
+        td.band { background: #1a4b8c; color: #ffffff; }
+        table.head { width: 100%; border-collapse: collapse; }
+        h1 { font-size: 18pt; margin: 0; color: #ffffff; line-height: 1.15; }
+        .position { color: #d6e4f7; margin: 3px 0 0; font-size: 11pt; }
+        .contacts { text-align: right; font-size: 10pt; color: #ffffff; line-height: 1.45; }
+        td.body { vertical-align: top; padding: 7mm 1mm 2mm; }
+        h2 { font-size: 12pt; color: #1a4b8c; margin: 0 0 2mm; padding: 0; }
+        table.gap { width: 100%; border-collapse: collapse; }
+        table.gap td { height: 7mm; padding: 0; border: 0; font-size: 7mm; line-height: 7mm; }
+        p { margin: 0 0 4px; }
+        .item { margin: 0 0 7px; }
+        .job-title { font-weight: bold; }
+    </style>
+</head>
+<body>
+    <htmlpagefooter name="compact-band">
+        <table width="100%" cellpadding="0" cellspacing="0">
+            <tr>
+                <td class="band" style="height: {{ $bottom }}mm; font-size: 1pt; line-height: 1pt;">&nbsp;</td>
+            </tr>
+        </table>
+    </htmlpagefooter>
+    <sethtmlpagefooter name="compact-band" value="on" />
+
+    <table width="100%" cellpadding="0" cellspacing="0">
+        <tr>
+            <td class="band" style="padding: 5mm 4mm;">
+                <table class="head">
+                    <tr>
+                        @if ($resume['photo'])
+                            <td style="width: 18mm; padding-right: 3mm;">
+                                <img src="{{ $resume['photo'] }}" width="58" />
+                            </td>
+                        @endif
+                        <td>
+                            <h1>{{ $resume['name'] }}</h1>
+                            @if ($resume['position'])
+                                <p class="position">{{ $resume['position'] }}</p>
+                            @endif
+                        </td>
+                        <td class="contacts">
+                            @if ($resume['city']){{ $resume['city'] }}<br>@endif
+                            @if ($resume['phone'])<a href="tel:+{{ implode('.', str_split(preg_replace('/\D/', '', $resume['phone']), 3)) }}" style="color: #ffffff; text-decoration: underline;">{{ preg_replace('/[()]/', '', $resume['phone']) }}</a><br>@endif
+                            @if ($resume['email'])<a href="mailto:{{ $resume['email'] }}" style="color: #ffffff; text-decoration: underline;">{{ $resume['email'] }}</a>@endif
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td class="body">
+                @if ($resume['summary'])
+                    <h2>О себе</h2>
+                    <p>{!! nl2br(e($resume['summary'])) !!}</p>
+                @endif
+
+                @if (count($resume['skills']))
+                    <table class="gap" cellpadding="0" cellspacing="0"><tr><td>&nbsp;</td></tr></table>
+                    <h2>Навыки</h2>
+                    <p>{{ implode(', ', $resume['skills']) }}</p>
+                @endif
+
+                @if (count($resume['experience']))
+                    <table class="gap" cellpadding="0" cellspacing="0"><tr><td>&nbsp;</td></tr></table>
+                    <h2>Опыт работы</h2>
+                    @foreach ($resume['experience'] as $item)
+                        <div class="item">
+                            <p><span class="job-title">{{ $item['role'] }}, {{ $item['company'] }}</span> — {{ $item['period'] }}</p>
+                            @if (! empty($item['description']))
+                                <p>{!! nl2br(e($item['description'])) !!}</p>
+                            @endif
+                        </div>
+                    @endforeach
+                @endif
+
+                @if (count($resume['education']))
+                    <table class="gap" cellpadding="0" cellspacing="0"><tr><td>&nbsp;</td></tr></table>
+                    <h2>Образование</h2>
+                    @foreach ($resume['education'] as $item)
+                        <p class="item"><span class="job-title">{{ $item['institution'] }}</span>, {{ $item['specialty'] }} — {{ $item['period'] }}</p>
+                    @endforeach
+                @endif
+            </td>
+        </tr>
+    </table>
+</body>
+</html>
